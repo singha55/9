@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>For My Promise Day, Ahlea</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Dancing Script', cursive;
+      overflow: hidden;
+      text-align: center;
+      background: linear-gradient(135deg, #fde7ec, #f6d5c3);
+    }
+
+    .bg-photo {
+      position: fixed;
+      inset: 0;
+      background: url("26934.jpg") center / cover no-repeat;
+      filter: blur(6px) brightness(0.75);
+      transform: scale(1.08);
+      z-index: 0;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(rgba(255,240,245,0.6), rgba(255,228,225,0.7));
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 5;
+      padding-top: 60px;
+    }
+
+    h1 {
+      color: #8b3a3a;
+      font-size: 42px;
+      line-height: 1.3;
+      padding: 0 15px;
+      text-shadow: 0 2px 10px rgba(255,255,255,0.6);
+    }
+
+    p {
+      font-size: 22px;
+      color: #a05252;
+    }
+
+    .her-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid #ffd7d7;
+      box-shadow: 0 0 30px rgba(255,182,193,0.7);
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      margin: 15px;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .promise-btn {
+      padding: 18px 42px;
+      border-radius: 50px;
+      font-size: 24px;
+      color: white;
+      font-weight: 700;
+      background: linear-gradient(145deg, #ff8fa3, #ff6f91);
+      box-shadow:
+        0 0 20px rgba(255,105,135,0.5),
+        0 10px 20px rgba(0,0,0,0.2);
+      transition: 0.25s ease;
+    }
+
+    .promise-btn:hover {
+      transform: scale(1.08);
+      box-shadow:
+        0 0 30px rgba(255,105,135,0.7),
+        0 12px 25px rgba(0,0,0,0.25);
+    }
+
+    .no {
+      padding: 14px 30px;
+      border-radius: 30px;
+      font-size: 20px;
+      background: #bbb;
+      color: white;
+    }
+
+    #answer {
+      margin-top: 35px;
+      font-size: 26px;
+      color: #8b3a3a;
+      font-weight: 600;
+    }
+
+    .float {
+      position: fixed;
+      bottom: -20px;
+      animation: floatUp 8s linear forwards;
+      white-space: nowrap;
+      color: #b23a48;
+      font-weight: 600;
+      text-shadow: 0 0 8px rgba(255,255,255,0.7);
+    }
+
+    @keyframes floatUp {
+      100% {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    .popup-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    .popup {
+      background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+      color: #8b3a3a;
+      padding: 30px;
+      border-radius: 24px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      margin-top: 15px;
+      background: #ff6f91;
+      padding: 10px 22px;
+      border-radius: 25px;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .promise-list {
+      margin-top: 10px;
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    .promise-line {
+      opacity: 0;
+      transform: translateY(15px);
+      animation: showPromise 0.8s ease forwards;
+    }
+
+    @keyframes showPromise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 22px;
+      animation: heartBurst 1.6s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes heartBurst {
+      0% { transform: translate(0,0) scale(0.6); opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) scale(1.6); opacity: 0; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-photo"></div>
+  <div class="overlay"></div>
+
+  <div class="content">
+    <img src="26934.jpg" class="her-photo">
+
+    <h1>
+      Ahlea, on this Promise Day,
+      my heart chooses you — always ❤️
+    </h1>
+
+    <p>Forever yours — Sun</p>
+
+    <button class="btn promise-btn" onclick="acceptPromise()">
+      ❤️ Accept My Promise
+    </button>
+
+    <button class="btn no" onmouseover="runAway(this)">No</button>
+
+    <p id="answer"></p>
+  </div>
+
+  <div class="popup-bg" id="popup">
+    <div class="popup">
+      <h2>My Promises ❤️</h2>
+      <div id="promiseList" class="promise-list"></div>
+      <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const answer = document.getElementById("answer");
+    const popup = document.getElementById("popup");
+    const promiseList = document.getElementById("promiseList");
+
+    let music;
+
+    const promises = [
+      "I promise to stand beside you in every moment ❤️",
+      "I promise to protect your smile",
+      "I promise to support your dreams",
+      "I promise to listen when you need me",
+      "I promise to stay loyal and true",
+      "I promise to love you more every day"
+    ];
+
+    // Start music when "Yes" clicked
+    function startMusic() {
+      if (!music) {
+        music = new Audio("love.mp3"); // path to your song
+        music.loop = true;
+        music.volume = 0.7;
+        music.play().catch(() => {});
+      }
+    }
+
+    // Floating texts
+    startFloating("Forever • Always • Promise", 900);
+    startFloating("S ❤️ A", 1200);
+
+    function acceptPromise() {
+      startMusic(); // music starts here
+      answer.textContent = "My promise is yours forever ❤️";
+      popup.style.display = "flex";
+      showPromises();
+      startFloating("Ahlea ❤️ Sun", 400);
+      startFloating("S ❤️ A", 700);
+    }
+
+    function showPromises() {
+      promiseList.innerHTML = "";
+      promises.forEach((text, index) => {
+        setTimeout(() => {
+          const line = document.createElement("div");
+          line.className = "promise-line";
+          line.textContent = text;
+          promiseList.appendChild(line);
+
+          if (index === promises.length - 1) {
+            setTimeout(heartBurst, 500);
+          }
+        }, index * 900);
+      });
+    }
+
+    function heartBurst() {
+      const count = 26;
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = "❤️";
+
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = 120 + Math.random() * 120;
+
+        heart.style.left = centerX + "px";
+        heart.style.top = centerY + "px";
+        heart.style.setProperty("--x", Math.cos(angle) * distance + "px");
+        heart.style.setProperty("--y", Math.sin(angle) * distance + "px");
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1600);
+      }
+    }
+
+    function closePopup() {
+      popup.style.display = "none";
+    }
+
+    function runAway(btn) {
+      btn.style.position = "absolute";
+      btn.style.left = Math.random() * (window.innerWidth - 140) + "px";
+      btn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+    }
+
+    function startFloating(text, speed) {
+      setInterval(() => {
+        const el = document.createElement("div");
+        el.className = "float";
+        el.textContent = text;
+        el.style.left = Math.random() * innerWidth + "px";
+        el.style.fontSize = (18 + Math.random() * 10) + "px";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 8000);
+      }, speed);
+    }
+  </script>
+
+</body>
+</html>
